@@ -93,8 +93,8 @@ export const projects = [
       "Lagrangian counterfactual optimization for actionable operator guidance",
       "Distribution-free Split Conformal Prediction with 95% & 99% coverage guarantees"
     ],
-    githubUrl: "https://github.com/aneeshrajdonthi/causaltrace-ai",
-    liveUrl: "https://causaltrace-ai.vercel.app/",
+    githubUrl: "https://github.com/aneeshrajdonthi/CausalTrace-AI",
+    liveUrl: "https://causal-trace-12yh4o14l-aneeshrajdonthis-projects.vercel.app/",
     hasVideo: false
   },
   {
@@ -110,8 +110,8 @@ export const projects = [
       "Gaussian HMM regime detector with Baum-Welch EM & Viterbi state path",
       "Sub-2ms vectorized inference throughput with Temporal SHAP feature attributions"
     ],
-    githubUrl: "https://github.com/aneeshrajdonthi/chronox-quant",
-    liveUrl: "https://chronox-quant.vercel.app/",
+    githubUrl: "https://github.com/aneeshrajdonthi/ChronoX-Quant",
+    liveUrl: "https://chrono-x-quant-687x4hgd8-aneeshrajdonthis-projects.vercel.app/",
     hasVideo: false
   },
   {
