@@ -81,6 +81,24 @@ export const testimonials = [
 
 export const projects = [
   {
+    id: "event-driven-multi-agent-incident-resolution",
+    title: "Event-Driven Multi-Agent Incident Resolution & Distributed vLLM Engine",
+    subtitle: "Autonomous LangGraph incident triage, AST patch synthesis & continuous batching vLLM engine",
+    category: "Agentic AI & Infra",
+    description: "Architected an autonomous multi-agent incident resolution mesh consuming live microservice telemetry via Apache Kafka. Uses LangGraph state machines and hybrid Vector + AST Graph retrieval (Qdrant + BM25 + Cross-Encoder reranking) to localize root causes and synthesize verified code patches. Served on a distributed vLLM engine with continuous batching, LoRA adapters, and Redis semantic caching—cutting P99 inference latency by 52% and GPU compute costs by 40%.",
+    techStack: ["Python 3.11", "LangGraph", "vLLM", "Apache Kafka", "Qdrant", "Redis", "FastAPI", "Kubernetes", "RAGAS"],
+    highlights: [
+      "Autonomous multi-agent telemetry stream triage and root-cause localization via LangGraph",
+      "Hybrid Vector + AST Graph retrieval combining Qdrant dense search, BM25, and Cross-Encoder reranking",
+      "AST code patch synthesis with static syntactic validation and automated rollbacks",
+      "Distributed vLLM serving with continuous batching & LoRA domain adapters (52% P99 latency reduction)",
+      "Sub-2ms Redis semantic caching reducing GPU compute costs by 40% (validated via RAGAS)"
+    ],
+    githubUrl: "https://github.com/aneeshrajdonthi/event-driven-multi-agent-incident-resolution",
+    liveUrl: "",
+    hasVideo: false
+  },
+  {
     id: "causaltrace-ai",
     title: "CausalTrace AI",
     subtitle: "Causal ML, DAG discovery & prescriptive root-cause engine",
