@@ -1,11 +1,11 @@
 import React from 'react';
 import { personalInfo } from '../data/portfolioData';
-import { ArrowRight, Mail, Briefcase, GraduationCap, Calendar, ShieldCheck, Terminal } from 'lucide-react';
+import { ArrowRight, Briefcase, Calendar, Terminal, FileText } from 'lucide-react';
 
 export default function Hero() {
   const coreSkills = [
-    "Python", "PyTorch", "FastAPI", "Apache Kafka", "Scikit-Learn", 
-    "ChromaDB", "React", "Docker", "Apache Spark", "SQL"
+    "Python", "SQL", "AWS Bedrock", "LangGraph", "PyTorch", "Apache Kafka",
+    "PySpark", "dbt", "Java / Spring Boot", "FastAPI", "Docker"
   ];
 
   return (
@@ -20,7 +20,7 @@ export default function Hero() {
           {/* Left Main Intro Content */}
           <div className="hero-content">
             
-            {/* Top Availability Badge & Credentials */}
+            {/* Availability and current role */}
             <div className="hero-badges anim anim-d1">
               <span className="badge badge-emerald" style={{ padding: '0.35rem 0.85rem', fontSize: '0.78rem' }}>
                 <Calendar size={13} />
@@ -32,12 +32,10 @@ export default function Hero() {
               </span>
             </div>
 
-            {/* Client Problem-First Headline */}
             <h1 className="hero-headline anim anim-d2">
-              Building <span className="text-highlight-amber">Production AI Systems</span> — Without Trial & Error
+              Aneesh Raj Donthi: <span className="text-highlight-amber">AI & Data Engineer</span> shipping production AI, data and backend systems
             </h1>
 
-            {/* Outcome-Focused Tagline & Bio */}
             <p className="hero-bio anim anim-d3">
               {personalInfo.tagline}
             </p>
@@ -57,14 +55,15 @@ export default function Hero() {
               </div>
             </div>
 
-            {/* Single Clear Primary Call To Action */}
+            {/* Calls to action */}
             <div className="hero-actions anim anim-d5">
-              <a href="#contact" className="btn btn-primary hero-btn" style={{ padding: '0.75rem 1.6rem', fontSize: '0.95rem' }}>
-                <span>Discuss Your Project</span>
+              <a href="#projects" className="btn btn-primary hero-btn" style={{ padding: '0.75rem 1.6rem', fontSize: '0.95rem' }}>
+                <span>See my work</span>
                 <ArrowRight size={18} />
               </a>
-              <a href="#engagement" className="btn btn-ghost hero-btn">
-                <span>Engagement Models</span>
+              <a href="#resume" className="btn btn-ghost hero-btn">
+                <FileText size={16} />
+                <span>Download resume</span>
               </a>
             </div>
 
@@ -86,7 +85,7 @@ export default function Hero() {
                     {personalInfo.name}
                   </div>
                   <div style={{ fontSize: '0.75rem', color: 'var(--accent-amber)', fontFamily: 'var(--font-mono)' }}>
-                    AI Engineer @ Tata Electronics
+                    {personalInfo.currentRole}
                   </div>
                 </div>
               </div>

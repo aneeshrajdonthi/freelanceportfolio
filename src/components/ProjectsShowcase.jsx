@@ -11,7 +11,7 @@ export default function ProjectsShowcase() {
         <p className="section-label">Selected Work</p>
         <h2 className="section-title">Things I've built</h2>
         <p className="section-desc">
-          Production systems with real repos, live deployments, and video walkthroughs — not tutorials or toy demos.
+          Every project has public source code; numbers come from measured runs recorded in each repo.
         </p>
 
         <div className="projects-list">
@@ -24,7 +24,7 @@ export default function ProjectsShowcase() {
               >
                 {/* Content */}
                 <div className="project-content">
-                  <span className="badge badge-amber">{p.category}</span>
+                  <span className="badge badge-amber" style={{ alignSelf: 'flex-start' }}>{p.category}</span>
 
                   <h3 className="project-title">{p.title}</h3>
                   <p className="project-subtitle">{p.subtitle}</p>

@@ -1,166 +1,133 @@
+// Everything on the site is driven from this file. Every number here is backed by a
+// repo, a results file or Aneesh's own work record; keep it that way when editing.
+
 export const personalInfo = {
   name: "Aneesh Raj Donthi",
   title: "AI & Data Engineer",
-  subtitle: "AI Engineer @ Tata Electronics · NIT Warangal '25",
-  availabilityBadge: "🟢 Available for new projects — Q3 2026",
-  headline: "Building Production AI & Data Infrastructure — Without Trial & Error",
-  tagline: "I help startups, founders, and engineering teams build secure, scalable AI agents, RAG search, real-time data pipelines, and production ML models.",
+  currentRole: "AI Engineer @ Tata Electronics",
+  availabilityBadge: "Open to full-time AI, Data, ML & Backend roles",
+  tagline: "AI Engineer at Tata Electronics and NIT Warangal graduate. I build production AI and data systems: LLM platforms on AWS Bedrock, Kafka streaming for a semiconductor fab, and an employee super-app used by ~3,000 people that won 1st place at Fabthon 2026.",
   location: "Bengaluru / Ahmedabad, India",
   email: "aneeshrajdonthi1010@gmail.com",
   phone: "+91 9392576787",
   linkedin: "https://www.linkedin.com/in/aneeshrajdonthi",
   github: "https://github.com/aneeshrajdonthi",
   profilePic: "/profilepic.jpg",
-  bio: "AI Engineer at Tata Electronics and NIT Warangal alum. I build production-grade AI & Data systems — from autonomous agentic workflows and cited vector RAG to real-time Kafka streaming, computer vision, and predictive ML models.",
   stats: [
-    { value: "5", label: "Production Apps" },
-    { value: "3", label: "R&D Internships" },
-    { value: "9+", label: "Months @ Tata" }
+    { value: "~3,000", label: "Employees on my super-app" },
+    { value: "1st", label: "Fabthon 2026" },
+    { value: "99.26%", label: "Defect-model test accuracy" }
   ]
 };
 
-export const idealClients = [
-  {
-    type: "Early-Stage & Growth Startups",
-    desc: "Founders and tech leads building their 0-to-1 production AI features, autonomous agents, RAG knowledge search, or voice interfaces.",
-    badge: "0-to-1 AI Build"
-  },
-  {
-    type: "Mid-Size Engineering Teams",
-    desc: "Teams scaling real-time data streaming (Kafka, Debezium), automated ML model monitoring, or custom vision & analytics pipelines.",
-    badge: "Scale & Infra"
-  },
-  {
-    type: "Enterprise & Technical Advisory",
-    desc: "Companies needing AI security guardrail audits, prompt injection protection, PII redaction middleware, or architecture reviews.",
-    badge: "Security & Advisory"
-  }
-];
-
-export const engagementModels = [
-  {
-    title: "Project-Based Build",
-    badge: "Fixed Scope & Timeline",
-    desc: "End-to-end design, development, and deployment of a specific AI application, RAG search engine, or streaming data pipeline.",
-    bestFor: "Best for discrete 0-to-1 systems with clear milestones"
-  },
-  {
-    title: "Monthly Retainer",
-    badge: "Ongoing Engineering",
-    desc: "Dedicated engineering capacity for iterative model fine-tuning, agent workflow optimization, security maintenance, and feature additions.",
-    bestFor: "Best for teams needing continuous AI/ML momentum"
-  },
-  {
-    title: "Technical Advisory",
-    badge: "Architecture & Security Audit",
-    desc: "Targeted code & system architecture reviews, AI security guardrail audits, prompt injection stress testing, and tech stack guidance.",
-    bestFor: "Best for CTOs & leads evaluating AI system readiness"
-  }
-];
-
-export const testimonials = [
-  {
-    quote: "Aneesh demonstrated exceptional engineering discipline during his R&D internship, building high-throughput computer vision & GPU-accelerated LLM evaluation pipelines.",
-    author: "R&D Faculty Supervisor",
-    role: "Department of Computer Science & Engineering",
-    company: "NIT Warangal"
-  },
-  {
-    quote: "Built reliable real-time streaming pipelines with Kafka and PyODBC that continuously process operational plant telemetry with low latency and high stability.",
-    author: "Senior Engineering Manager",
-    role: "Industry 4.0 & Data Systems",
-    company: "Tata Electronics"
-  },
-  {
-    quote: "Delivered predictive modeling and automated ETL analytical pipelines that drastically cut our data reporting turnaround time while improving prediction precision.",
-    author: "Analytics Lead",
-    role: "Data & Publishing Analytics",
-    company: "Outlook Publishing Group"
-  }
+// One-page resumes, one per role (public/resumes/).
+export const resumes = [
+  { role: "AI Engineer", file: "/resumes/Aneesh_Raj_Donthi_AI_Engineer.pdf" },
+  { role: "Data Engineer", file: "/resumes/Aneesh_Raj_Donthi_Data_Engineer.pdf" },
+  { role: "Machine Learning Engineer", file: "/resumes/Aneesh_Raj_Donthi_ML_Engineer.pdf" },
+  { role: "Data Scientist", file: "/resumes/Aneesh_Raj_Donthi_Data_Scientist.pdf" },
+  { role: "Backend Engineer", file: "/resumes/Aneesh_Raj_Donthi_Backend_Engineer.pdf" },
+  { role: "Software Development Engineer", file: "/resumes/Aneesh_Raj_Donthi_SDE_1.pdf" }
 ];
 
 export const projects = [
   {
     id: "event-driven-multi-agent-incident-resolution",
-    title: "Event-Driven Multi-Agent Incident Resolution & Distributed vLLM Engine",
-    subtitle: "Autonomous LangGraph incident triage, AST patch synthesis & continuous batching vLLM engine",
-    category: "Agentic AI & Infra",
-    description: "Architected an autonomous multi-agent incident resolution mesh consuming live microservice telemetry via Apache Kafka. Uses LangGraph state machines and hybrid Vector + AST Graph retrieval (Qdrant + BM25 + Cross-Encoder reranking) to localize root causes and synthesize verified code patches. Served on a distributed vLLM engine with continuous batching, LoRA adapters, and Redis semantic caching—cutting P99 inference latency by 52% and GPU compute costs by 40%.",
-    techStack: ["Python 3.11", "LangGraph", "vLLM", "Apache Kafka", "Qdrant", "Redis", "FastAPI", "Kubernetes", "RAGAS"],
+    title: "Event-Driven Multi-Agent Incident Resolution",
+    subtitle: "LangGraph agents that triage live microservice incidents and propose code patches",
+    category: "Agentic AI",
+    description: "Consumes microservice logs and metrics from Apache Kafka and runs a LangGraph workflow of triage, root-cause and patch agents, with a human review gate before anything is published back to Kafka. Root-cause search uses hybrid retrieval over the codebase and runbooks plus an AST call-chain graph; LLM calls go through a Redis semantic cache to a vLLM serving layer with a Gemini fallback.",
+    techStack: ["Python", "LangGraph", "Apache Kafka", "Qdrant", "BM25", "Redis", "vLLM", "FastAPI", "Kubernetes"],
     highlights: [
-      "Autonomous multi-agent telemetry stream triage and root-cause localization via LangGraph",
-      "Hybrid Vector + AST Graph retrieval combining Qdrant dense search, BM25, and Cross-Encoder reranking",
-      "AST code patch synthesis with static syntactic validation and automated rollbacks",
-      "Distributed vLLM serving with continuous batching & LoRA domain adapters (52% P99 latency reduction)",
-      "Sub-2ms Redis semantic caching reducing GPU compute costs by 40% (validated via RAGAS)"
+      "Stateful multi-agent workflow: triage → root cause → AST-validated patch → human review",
+      "Hybrid retrieval: Qdrant dense vectors + BM25, fused with reciprocal rank fusion and cross-encoder reranking",
+      "AST call-chain graph to trace a failure to the functions involved",
+      "Kubernetes manifests for Kafka, Qdrant, Redis, vLLM and the agent service"
     ],
     githubUrl: "https://github.com/aneeshrajdonthi/event-driven-multi-agent-incident-resolution",
     liveUrl: "",
     hasVideo: false
   },
   {
-    id: "causaltrace-ai",
-    title: "CausalTrace AI",
-    subtitle: "Causal ML, DAG discovery & prescriptive root-cause engine",
-    category: "Causal AI & DS",
-    description: "Standard ML predicts correlations; CausalTrace infers directional causation across industrial telemetry using continuous NOTEARS DAG optimization, Double Machine Learning (DML) for unconfounded treatment effects, prescriptive counterfactuals, and finite-sample Conformal Prediction bounds.",
-    techStack: ["Python 3.12", "FastAPI", "Polars", "Scikit-Learn", "React 18", "Docker"],
+    id: "lakehouse-elt-pipeline",
+    title: "Lakehouse ELT Pipeline",
+    subtitle: "336,776 real NYC flights through a bronze → silver → gold lake into a star schema",
+    category: "Data Engineering",
+    description: "Loads every 2013 flight out of New York's three airports, with weather, aircraft and airport data. PySpark lands and cleans the raw files with idempotent monthly partition overwrites; dbt on DuckDB builds a star schema with an incremental fact table; an Airflow 3 DAG runs it month by month with backfill and retries.",
+    techStack: ["PySpark", "dbt", "DuckDB", "Apache Airflow 3", "Parquet", "Docker", "GitHub Actions"],
     highlights: [
-      "Continuous NOTEARS DAG discovery with acyclicity constraints h(W) = 0",
-      "Double Machine Learning (DML) Neyman-orthogonal treatment effect estimation",
-      "Lagrangian counterfactual optimization for actionable operator guidance",
-      "Distribution-free Split Conformal Prediction with 95% & 99% coverage guarantees"
+      "39 dbt data tests, including a month-by-month fact-to-silver reconciliation",
+      "Natural-key de-duplication and a rejects zone with the rule each row broke",
+      "52,606 flights with unregistered aircraft kept joinable through unknown dimension members",
+      "DAG verified end to end on Airflow 3.1.8; unit and idempotency tests in CI"
     ],
-    githubUrl: "https://github.com/aneeshrajdonthi/CausalTrace-AI",
-    liveUrl: "https://causal-trace-12yh4o14l-aneeshrajdonthis-projects.vercel.app/",
+    githubUrl: "https://github.com/aneeshrajdonthi/lakehouse-elt-pipeline",
+    liveUrl: "",
     hasVideo: false
   },
   {
-    id: "chronox-quant",
-    title: "ChronoX Quant",
-    subtitle: "Deep PatchTST transformer forecasting & regime anomaly engine",
-    category: "Quantitative ML",
-    description: "An open-source quantitative time-series intelligence platform combining channel-independent Patch Time-Series Transformers (PatchTST), Adaptive Conformal Inference (ACI) expanding uncertainty tunnels, Gaussian Hidden Markov Models (HMM) for regime classification, and Temporal SHAP.",
-    techStack: ["Python 3.12", "FastAPI", "PyTorch/Vectorized", "Polars", "React 18", "Docker"],
+    id: "ledgerflow",
+    title: "LedgerFlow",
+    subtitle: "Double-entry payments ledger that moves money exactly once",
+    category: "Backend",
+    description: "A Java 21 / Spring Boot service with the guarantees a payments system needs: an Idempotency-Key on every transfer, optimistic locking with jittered retries so concurrent requests never overdraw an account, double-entry ledger lines, and a transactional outbox that publishes every completed transfer to Kafka without dual writes.",
+    techStack: ["Java 21", "Spring Boot", "PostgreSQL", "Flyway", "Apache Kafka", "Redis", "JUnit 5", "Locust"],
     highlights: [
-      "PatchTST multi-step transformer forecasting with RevIN normalization",
-      "Adaptive Conformal Inference multi-step forecast tunnels (90%, 95%, 99%)",
-      "Gaussian HMM regime detector with Baum-Welch EM & Viterbi state path",
-      "Sub-2ms vectorized inference throughput with Temporal SHAP feature attributions"
+      "Load-tested at 216 transfers/s (p99 620 ms) on a 2-vCPU VM; ledger balanced after 19,416 transfers",
+      "30 parallel debits against a balance that covers 10: exactly 10 succeed, balance never negative",
+      "Transactional outbox with FOR UPDATE SKIP LOCKED; Redis Lua token-bucket rate limiting",
+      "12 integration tests on embedded PostgreSQL, Kafka and Redis, run in GitHub Actions"
     ],
-    githubUrl: "https://github.com/aneeshrajdonthi/ChronoX-Quant",
-    liveUrl: "https://chrono-x-quant-687x4hgd8-aneeshrajdonthis-projects.vercel.app/",
+    githubUrl: "https://github.com/aneeshrajdonthi/ledgerflow",
+    liveUrl: "",
     hasVideo: false
   },
   {
-    id: "openpulse-ai",
-    title: "OpenPulse AI",
-    subtitle: "Real-time AST architecture visualizer & multi-model AI workspace",
-    category: "Dev Tooling",
-    description: "Parses public GitHub repositories into interactive System Design architecture topology flowcharts, AST file trees, SAST security vulnerability audits, and multi-provider BYOK (Bring Your Own Key) LLM issue resolution plans.",
-    techStack: ["React 18", "TypeScript", "Tailwind CSS v4", "Vite", "GitHub API", "Multi-LLM"],
+    id: "steel-defect-classifier",
+    title: "Steel Surface Defect Classifier",
+    subtitle: "PyTorch → ONNX → FastAPI, from training to a served model",
+    category: "Machine Learning",
+    description: "Fine-tunes an ImageNet-pretrained ResNet-18 on the NEU hot-rolled steel dataset (1,800 images, 6 defect classes) with MLflow tracking, exports to ONNX with an automated parity check, and serves it with FastAPI + ONNX Runtime in a Docker image that does not need PyTorch.",
+    techStack: ["PyTorch", "torchvision", "MLflow", "ONNX Runtime", "FastAPI", "Docker", "GitHub Actions"],
     highlights: [
-      "Interactive System Architecture topology flowchart & AST tree visualizer",
-      "Multi-Provider BYOK integration for Gemini, OpenAI, Claude, and Ollama Local",
-      "Automated SAST security auditor with inline AI refactoring patches",
-      "AI Issue Studio with live git diff generator and PR description builder"
+      "99.26% test accuracy, macro F1 0.9926 (2 errors in 270 held-out images)",
+      "ONNX and PyTorch agree on the top-1 class for all 270 test images",
+      "CPU latency through the API: p50 59 ms, p95 70 ms",
+      "CI runs split → train → export → API end to end on generated images"
     ],
-    githubUrl: "https://github.com/aneeshrajdonthi/openpulse-ai",
-    liveUrl: "https://openpulse-ai.vercel.app/",
+    githubUrl: "https://github.com/aneeshrajdonthi/steel-defect-classifier",
+    liveUrl: "",
+    hasVideo: false
+  },
+  {
+    id: "agentguard-ai",
+    title: "AgentGuard",
+    subtitle: "Guardrails and observability for LLM and multi-agent apps",
+    category: "AI Security",
+    description: "LLM apps face prompt injection, PII leakage and ungrounded answers. AgentGuard scans prompts for injection and jailbreak patterns, redacts PII before it reaches a model, scores RAG answers for groundedness against the retrieved chunks, and visualizes nested multi-agent traces.",
+    techStack: ["FastAPI", "SQLAlchemy", "LangChain", "Gemini", "React", "Docker"],
+    highlights: [
+      "Prompt-injection and jailbreak scanner",
+      "PII redaction before model calls",
+      "Groundedness scoring of RAG answers",
+      "LangChain callback and Gemini SDK wrapper; P95/P99 latency and token-cost views"
+    ],
+    githubUrl: "https://github.com/aneeshrajdonthi/agentguard-ai",
+    liveUrl: "https://agentguard-ai-sigma.vercel.app/",
     hasVideo: false
   },
   {
     id: "driftshield-ai",
     title: "DriftShield AI",
-    subtitle: "Real-time ML monitoring & fraud detection platform",
+    subtitle: "Fraud scoring with drift detection and champion–challenger retraining",
     category: "MLOps",
-    description: "Production ML models degrade silently when data patterns shift. DriftShield catches this — streaming transactions via SSE, running Isolation Forest inference in under 10ms, applying KS-tests for drift detection, and auto-triggering model retraining when performance drops.",
-    techStack: ["FastAPI", "React", "Scikit-Learn", "SciPy", "Gemini Flash", "Docker"],
+    description: "Production models degrade silently when data shifts. DriftShield streams transactions over Server-Sent Events, scores each with an Isolation Forest, runs Kolmogorov–Smirnov tests on rolling windows to detect drift, and retrains a challenger that is shadow-scored beside the champion before promotion.",
+    techStack: ["FastAPI", "scikit-learn", "SciPy", "React", "Gemini", "Docker"],
     highlights: [
-      "Sub-10ms inference with server-sent event streaming",
-      "KS-test automated distribution drift detection",
-      "Champion vs. Challenger model comparison before promotion",
-      "AI-generated diagnostic reports on drift events"
+      "Streaming inference over Server-Sent Events",
+      "Per-feature KS-test drift detection",
+      "Versioned model registry with champion vs challenger shadow scoring",
+      "LLM-written diagnostic reports when drift is flagged"
     ],
     githubUrl: "https://github.com/aneeshrajdonthi/driftshield-ai",
     liveUrl: "https://driftshield-ai-theta.vercel.app/",
@@ -171,15 +138,15 @@ export const projects = [
   {
     id: "rag-portal",
     title: "Document RAG Portal",
-    subtitle: "Hybrid vector search with cited answers",
+    subtitle: "Cited answers over your own documents",
     category: "RAG",
-    description: "Enterprise docs are dense and unsearchable. This system pairs ChromaDB vector indexing with SQLite metadata, uses sliding-window chunking for context preservation, and shows inline citations with cosine similarity scores — so every answer is traceable back to source.",
-    techStack: ["FastAPI", "ChromaDB", "SQLite", "Gemini Flash", "React", "Docker"],
+    description: "Pairs ChromaDB vector search with SQLite metadata, chunks documents with overlap to keep context, and shows inline citations with similarity scores so every answer can be traced back to its source chunk.",
+    techStack: ["FastAPI", "ChromaDB", "SQLite", "Gemini", "React", "Docker"],
     highlights: [
-      "768-dimensional persistent vector embeddings",
-      "Sliding window chunking with 150-char overlap",
-      "Interactive citation inspector with similarity scores",
-      "Document scope filtering at the database level"
+      "PDF, DOCX, TXT and Markdown ingestion",
+      "Recursive chunking with 150-character overlap and 768-d embeddings",
+      "Citation inspector showing the exact chunk and similarity score",
+      "Per-document scope filters applied in the vector query"
     ],
     githubUrl: "https://github.com/aneeshrajdonthi/rag-portal",
     liveUrl: "",
@@ -188,34 +155,68 @@ export const projects = [
     poster: "/rag_portal_video_cover.jpg"
   },
   {
-    id: "agentguard-ai",
-    title: "AgentGuard OS",
-    subtitle: "AI security & observability platform",
-    category: "AI Security",
-    description: "LLM apps face prompt injection, PII leakage, and hallucinations. AgentGuard scans prompts in under 5ms, auto-redacts sensitive data, scores response grounding, and visualizes multi-agent execution traces — a self-hosted alternative to LangSmith and Lakera Guard.",
-    techStack: ["FastAPI", "React", "WebSockets", "SQLAlchemy", "LangChain", "Docker"],
+    id: "openpulse-ai",
+    title: "OpenPulse AI",
+    subtitle: "Turns any public GitHub repo into an architecture map",
+    category: "Dev Tooling",
+    description: "Parses public GitHub repositories into interactive architecture flowcharts and file trees, with security-audit views and bring-your-own-key LLM assistance for issues.",
+    techStack: ["React 18", "TypeScript", "Vite", "Tailwind CSS", "GitHub API", "Vitest"],
     highlights: [
-      "Sub-5ms prompt injection detection",
-      "Automatic PII redaction via regex patterns",
-      "Multi-agent DAG trace visualization",
-      "P95/P99 latency tracking and audit logs"
+      "Interactive architecture flowchart and file-tree visualizer",
+      "Bring-your-own-key support for several LLM providers",
+      "Static security audit view",
+      "Vitest and React Testing Library tests in CI"
     ],
-    githubUrl: "https://github.com/aneeshrajdonthi/agentguard-ai",
-    liveUrl: "https://agentguard-ai-sigma.vercel.app/",
+    githubUrl: "https://github.com/aneeshrajdonthi/openpulse-ai",
+    liveUrl: "https://openpulse-ai.vercel.app/",
+    hasVideo: false
+  },
+  {
+    id: "causaltrace-ai",
+    title: "CausalTrace AI",
+    subtitle: "Causal discovery and root-cause estimation, written from scratch",
+    category: "Causal ML",
+    description: "Goes beyond correlation on industrial sensor data: NOTEARS structure learning to recover the causal graph, double machine learning for treatment effects, counterfactual search for operator guidance, and conformal prediction intervals. Runs on simulated sensor data generated from a known graph, so the estimates can be checked against the truth.",
+    techStack: ["Python", "NumPy", "SciPy", "scikit-learn", "FastAPI", "React"],
+    highlights: [
+      "NOTEARS DAG discovery with the acyclicity constraint",
+      "Double machine learning treatment-effect estimation",
+      "Counterfactual search for actionable changes",
+      "Split conformal prediction intervals; pytest coverage for each estimator"
+    ],
+    githubUrl: "https://github.com/aneeshrajdonthi/CausalTrace-AI",
+    liveUrl: "https://causal-trace-12yh4o14l-aneeshrajdonthis-projects.vercel.app/",
+    hasVideo: false
+  },
+  {
+    id: "chronox-quant",
+    title: "ChronoX Quant",
+    subtitle: "Time-series regimes, conformal bands and SHAP on a simulated market feed",
+    category: "Time Series",
+    description: "A time-series analytics console on a simulated order-book feed: a Gaussian HMM fitted with Baum-Welch to classify market regimes, adaptive conformal forecast bands, Temporal SHAP attributions, and a NumPy reference implementation of the PatchTST forward pass (untrained; training it in PyTorch on real data is the next step).",
+    techStack: ["Python", "NumPy", "SciPy", "FastAPI", "React", "Docker"],
+    highlights: [
+      "Gaussian HMM regime detector (Baum-Welch EM + Viterbi)",
+      "Adaptive conformal inference forecast bands",
+      "Temporal SHAP feature attributions",
+      "PatchTST patching, RevIN and attention implemented in NumPy"
+    ],
+    githubUrl: "https://github.com/aneeshrajdonthi/ChronoX-Quant",
+    liveUrl: "https://chrono-x-quant-687x4hgd8-aneeshrajdonthis-projects.vercel.app/",
     hasVideo: false
   },
   {
     id: "saasify",
     title: "SaaSify Support Agent",
-    subtitle: "AI-powered email triage & response system",
+    subtitle: "LLM email triage and drafted replies",
     category: "Agentic AI",
-    description: "Support teams waste hours manually categorizing emails. SaaSify classifies, prioritizes, and drafts context-aware responses using Gemini Flash — with dynamic policy injection, sentiment analysis, and a developer telemetry console for full prompt transparency.",
-    techStack: ["FastAPI", "SQLite", "SQLAlchemy", "React", "Gemini Flash", "Docker"],
+    description: "Classifies and prioritizes support emails, gauges sentiment and drafts context-aware replies with Gemini, grounded in an editable policy knowledge base, with a console that shows the exact prompt and raw model output for every decision.",
+    techStack: ["FastAPI", "SQLite", "SQLAlchemy", "React", "Gemini", "Docker"],
     highlights: [
-      "Zero-shot email classification with sentiment scoring",
-      "Dynamic policy injection from editable knowledge base",
-      "Full prompt telemetry console for developer transparency",
-      "Offline regex fallback when API is unavailable"
+      "Zero-shot classification with sentiment scoring",
+      "Policy knowledge base injected into prompts",
+      "Prompt and response telemetry console",
+      "Offline fallback when no API key is set"
     ],
     githubUrl: "https://github.com/aneeshrajdonthi/saasify-ai-agent",
     liveUrl: "",
@@ -223,69 +224,49 @@ export const projects = [
   }
 ];
 
+// Skill areas, each backed by work or a project above.
 export const services = [
   {
-    id: "agentic-ai",
-    title: "Agentic AI & Automation",
+    id: "genai",
+    title: "LLMs, RAG & Agents",
     icon: "Bot",
-    description: "Autonomous agents for email triage, scheduling, data processing, and multi-step workflows with tool-calling and MCP integration.",
-    tech: ["LangChain", "CrewAI", "FastAPI", "Gemini", "MCP"]
+    description: "LLM platforms on AWS Bedrock, retrieval with hybrid search and citations, multi-agent workflows, guardrails and evaluation.",
+    tech: ["AWS Bedrock", "LangGraph", "LangChain", "Qdrant", "ChromaDB", "OpenSearch", "vLLM"]
   },
   {
     id: "ml",
     title: "Machine Learning",
     icon: "TrendingUp",
-    description: "Predictive models, classification, regression, anomaly detection, and recommendation systems using production-grade ML pipelines.",
-    tech: ["Scikit-Learn", "XGBoost", "SciPy", "Pandas"]
+    description: "Forecasting, classification and anomaly detection with time-aware validation, drift monitoring and honest test-set evaluation.",
+    tech: ["scikit-learn", "LightGBM", "SciPy", "Pandas", "MLflow"]
   },
   {
     id: "dl",
-    title: "Deep Learning",
-    icon: "Layers",
-    description: "Neural network architectures — CNNs, transformers, transfer learning, and fine-tuning for custom datasets and domain-specific tasks.",
-    tech: ["PyTorch", "TensorFlow", "Keras", "Hugging Face"]
-  },
-  {
-    id: "data-science",
-    title: "Data Science & Analytics",
-    icon: "BarChart3",
-    description: "Exploratory analysis, statistical modeling, hypothesis testing, and interactive dashboards that turn raw data into business decisions.",
-    tech: ["Pandas", "Plotly", "Power BI", "Tableau", "SQL"]
+    title: "Deep Learning & Computer Vision",
+    icon: "Eye",
+    description: "Transfer learning for image classification, exported to ONNX and served on CPU.",
+    tech: ["PyTorch", "torchvision", "ONNX Runtime", "TensorFlow", "OpenCV"]
   },
   {
     id: "data-engineering",
     title: "Data Engineering",
     icon: "Database",
-    description: "End-to-end data pipelines — real-time CDC streaming, ETL workflows, data warehousing, and database optimization at scale.",
-    tech: ["Kafka", "Spark", "Debezium", "Airflow", "PostgreSQL"]
+    description: "Batch and streaming pipelines, medallion lakes, dimensional models and data-quality tests.",
+    tech: ["Apache Kafka", "PySpark", "dbt", "Apache Airflow", "DuckDB", "MS SQL Server"]
   },
   {
-    id: "rag-systems",
-    title: "RAG & Vector Search",
-    icon: "Search",
-    description: "Hybrid vector-relational search engines with cited answers, context-preserving chunking, and zero-hallucination document Q&A.",
-    tech: ["ChromaDB", "Qdrant", "LangChain", "Embeddings"]
-  },
-  {
-    id: "computer-vision",
-    title: "Computer Vision",
-    icon: "Eye",
-    description: "Object detection, image classification, defect inspection, and visual processing pipelines for industrial and commercial use.",
-    tech: ["OpenCV", "PyTorch", "YOLO", "AWS Rekognition"]
-  },
-  {
-    id: "nlp-voice",
-    title: "NLP & Voice AI",
-    icon: "Mic",
-    description: "Text processing, sentiment analysis, speech synthesis, real-time transcription, and conversational AI interfaces.",
-    tech: ["Whisper", "ElevenLabs", "spaCy", "Transformers"]
-  },
-  {
-    id: "web-dev",
-    title: "Full-Stack Web Dev",
+    id: "backend",
+    title: "Backend Engineering",
     icon: "Code",
-    description: "Responsive web applications with modern React frontends, Python/Node backends, REST/GraphQL APIs, and cloud deployment.",
-    tech: ["React", "Next.js", "FastAPI", "Node.js", "Docker"]
+    description: "REST APIs with authentication and RBAC, idempotent payments logic, outbox messaging, rate limiting and load testing.",
+    tech: ["Java", "Spring Boot", "Node.js", "FastAPI", "PostgreSQL", "Redis"]
+  },
+  {
+    id: "cloud",
+    title: "Cloud & DevOps",
+    icon: "Layers",
+    description: "Serverless workflows on AWS, containerized services and CI pipelines.",
+    tech: ["AWS Lambda", "Step Functions", "DynamoDB", "Docker", "Kubernetes", "GitHub Actions"]
   }
 ];
 
@@ -296,34 +277,34 @@ export const experiences = [
     period: "Nov 2025 – Present",
     location: "Bengaluru / Hosur",
     description: [
-      "Building real-time data pipelines using Kafka, Debezium, and PyODBC to capture manufacturing metrics (throughput, WIP, OEE).",
-      "Developing operational analytics dashboards with Plotly Dash for live plant monitoring.",
-      "Automating data processing workflows with custom Python scripts for low-latency telemetry."
+      "Built a CTO-sponsored serverless knowledge-retention platform: AWS Step Functions orchestrate Lambda, Transcribe and Bedrock to turn expert interviews into Knowledge Cards, indexed in OpenSearch and validated by experts in an Amplify + Cognito portal.",
+      "Led architecture and full-stack development of an employee super-app used by ~3,000 employees across the Dholera Mega Fab and GIFT City campuses; won 1st Place at Fabthon 2026, awarded by the CTO.",
+      "Streamed live production telemetry (OEE, yield, WIP, throughput) from MS SQL Server through Apache Kafka into NVIDIA Omniverse digital twins at a 2–3 s refresh.",
+      "Automated PDF-to-Excel extraction of quality inspection data and built Plotly Dash quality dashboards."
     ],
-    skills: ["Kafka", "Debezium", "PyODBC", "Plotly Dash", "Python", "SQL"]
+    skills: ["AWS Bedrock", "Step Functions", "Apache Kafka", "React", "Node.js", "Plotly Dash", "Python", "SQL"]
   },
   {
-    role: "Research Intern",
-    company: "NIT Warangal",
-    period: "Nov – Dec 2023",
-    location: "Warangal, India",
-    description: [
-      "Optimized computer vision pipelines using LBP, OpenCV, and NumPy — achieving 17% runtime improvement.",
-      "Evaluated CNN models (TensorFlow, PyTorch) with transfer learning on Corel-250 benchmarks.",
-      "Built distributed LLM evaluation pipelines on AWS Lambda processing 5,000+ daily evaluations."
-    ],
-    skills: ["OpenCV", "PyTorch", "TensorFlow", "AWS Lambda", "FastAPI"]
-  },
-  {
-    role: "Analytics Intern",
+    role: "Data & AI Engineering Intern",
     company: "Outlook Publishing Group",
     period: "May – Jul 2024",
     location: "Bengaluru, India",
     description: [
-      "Analyzed 20,000+ sales records to forecast trends, improving prediction accuracy by 18%.",
-      "Built ETL pipelines that cut reporting turnaround from 2 hours to 30 minutes."
+      "Built Python and SQL ETL pipelines over 20K+ customer and revenue records.",
+      "Tuned window-function queries and automated reporting, cutting turnaround from 2 hours to 30 minutes."
     ],
     skills: ["Python", "SQL", "Power BI", "Tableau"]
+  },
+  {
+    role: "R&D Intern (Computer Vision)",
+    company: "NIT Warangal",
+    period: "Nov – Dec 2023",
+    location: "Warangal, India",
+    description: [
+      "Built an image-retrieval pipeline with Local Binary Patterns, OpenCV and NumPy, improving runtime by 17%.",
+      "Compared CNN transfer learning (TensorFlow/Keras) against k-NN and SVM on the Corel benchmark."
+    ],
+    skills: ["OpenCV", "NumPy", "TensorFlow", "Keras", "scikit-learn"]
   }
 ];
 

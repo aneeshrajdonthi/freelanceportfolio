@@ -7,9 +7,9 @@ export default function ContactSection({ onCopyEmail, emailCopied }) {
     <section id="contact" className="section" style={{ borderTop: '1px solid var(--border-subtle)' }}>
       <div className="container contact-container">
         <p className="section-label" style={{ textAlign: 'center' }}>Contact</p>
-        <h2 className="section-title" style={{ textAlign: 'center' }}>Let's work together</h2>
+        <h2 className="section-title" style={{ textAlign: 'center' }}>Let's talk</h2>
         <p className="section-desc" style={{ textAlign: 'center', margin: '0 auto 2.5rem' }}>
-          Have a project in mind? I'm open to freelance work and select collaborations.
+          I'm open to full-time AI, Data, ML and Backend engineering roles. Email is the fastest way to reach me.
         </p>
 
         <div className="contact-links">

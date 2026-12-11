@@ -20,10 +20,10 @@ export default function Services() {
   return (
     <section id="services" className="section reveal" style={{ borderTop: '1px solid var(--border-subtle)' }}>
       <div className="container">
-        <p className="section-label">Capabilities</p>
-        <h2 className="section-title">What I can build & deliver</h2>
+        <p className="section-label">Skills</p>
+        <h2 className="section-title">What I work with</h2>
         <p className="section-desc">
-          Full-spectrum AI, Machine Learning, Deep Learning, Data Engineering, and Web Development capabilities for enterprise applications.
+          Each area below is backed by work at Tata Electronics or a project on this page.
         </p>
 
         <div className="services-grid">

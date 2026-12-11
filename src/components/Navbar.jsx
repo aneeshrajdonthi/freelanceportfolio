@@ -28,9 +28,9 @@ export default function Navbar({ theme, onToggleTheme }) {
 
   const links = [
     { label: 'Work', href: '#projects' },
-    { label: 'Capabilities', href: '#services' },
-    { label: 'Engagement', href: '#engagement' },
+    { label: 'Skills', href: '#services' },
     { label: 'Experience', href: '#experience' },
+    { label: 'Resume', href: '#resume' },
     { label: 'Contact', href: '#contact' },
   ];
 
@@ -71,7 +71,7 @@ export default function Navbar({ theme, onToggleTheme }) {
             onClick={(e) => { e.preventDefault(); navigate('#contact'); }}
             className="btn btn-primary nav-cta"
           >
-            Let's Talk
+            Get in touch
           </a>
 
           <button
@@ -103,7 +103,7 @@ export default function Navbar({ theme, onToggleTheme }) {
             className="btn btn-primary"
             style={{ width: '100%', marginTop: '0.5rem' }}
           >
-            Let's Talk
+            Get in touch
           </a>
         </div>
       )}
